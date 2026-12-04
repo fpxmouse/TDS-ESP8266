@@ -29,8 +29,8 @@ ota:
 
 
 wifi:
-  ssid: !secret wifi_ssid
-  password: !secret wifi_password
+  # 预编译固件不写死 WiFi 账号密码；captive portal 输入的凭据会保存到 flash 并在重启后继续使用。
+  # 自行编译时如需固定网络，可在这里加 ssid/password，但会覆盖 captive portal 保存的值。
 
   # Enable fallback hotspot (captive portal) in case wifi connection fails
   ap:
