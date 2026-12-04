@@ -55,7 +55,7 @@ api_encryption_key: "用 openssl rand -base64 32 生成"
 Release 中的固件不含任何个人 WiFi / HA 凭据，专门为首次配网设计：
 
 1. 下载并烧录 `tds-esp8266-v1.0.0-factory.bin`（USB 首次烧录；OTA 用 `-ota.bin`）。
-2. 上电后设备会先尝试连接示例 SSID `YOUR_WIFI_SSID`，失败后开启配网热点 `TDS-ESP8266-Setup`，密码 `12345678`。
+2. 上电后设备没有写死任何 WiFi 账号密码，会直接开启配网热点 `TDS-ESP8266-Setup`，密码 `12345678`。
 3. 手机或电脑连接该热点， captive portal 通常会自动弹出；若没有弹出，浏览器打开 `http://192.168.4.1`。
 4. 在页面里选择你的 WiFi 并输入密码，保存后设备重启并接入你的网络。
 5. 在路由器里找到设备 IP，浏览器打开 `http://<设备IP>` 可看到 ESPHome Web 界面。
@@ -64,8 +64,11 @@ Release 中的固件不含任何个人 WiFi / HA 凭据，专门为首次配网�
 
 预编译 bin 的 OTA 密码同为公开默认值 `12345678`。这些公开默认值只为了方便配网和演示；用于正式环境时请按下面步骤自行编译并改成强密码。
 
+保存 WiFi 后设备会重启一次，这是正常流程；重启后应直接接入你填写的网络。如果又回到 `TDS-ESP8266-Setup` 热点，说明固件里仍有写死的 WiFi 账号密码，会覆盖 captive portal 保存的凭据；请使用本 Release 修正后的固件。
+
 ### 自行编译（推荐用于正式使用）
 
+- 本仓库配置刻意不在 `wifi:` 下写 `ssid` / `password`，这样 captive portal 保存的凭据才能跨重启保留。若自行编译时加入固定账号密码，设备重启后会改回配置里的网络，不再使用配网保存值。
 - 首次烧录：用 ESPHome Web UI 的 **Install** → 选择串口。
 - OTA 升级：设备在线后，用 **Install** → **Over the air**；也可命令行：
 
