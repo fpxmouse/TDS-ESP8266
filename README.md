@@ -52,9 +52,11 @@ api_encryption_key: "用 openssl rand -base64 32 生成"
 
 ### 使用仓库 Release 的预编译 bin（无需自己编译）
 
+> v1.0.1 在 v1.0.0 基础上移除了配置中写死的 WiFi 占位账号密码：配网保存的凭据不会被配置里的示例值覆盖，功能与 v1.0.0 一致。
+
 Release 中的固件不含任何个人 WiFi / HA 凭据，专门为首次配网设计：
 
-1. 下载并烧录 `tds-esp8266-v1.0.0-factory.bin`（USB 首次烧录；OTA 用 `-ota.bin`）。
+1. 下载并烧录 `tds-esp8266-v1.0.1-factory.bin`（USB 首次烧录；OTA 用 `-ota.bin`）。
 2. 上电后设备没有写死任何 WiFi 账号密码，会直接开启配网热点 `TDS-ESP8266-Setup`，密码 `12345678`。
 3. 手机或电脑连接该热点， captive portal 通常会自动弹出；若没有弹出，浏览器打开 `http://192.168.4.1`。
 4. 在页面里选择你的 WiFi 并输入密码，保存后设备重启并接入你的网络。
